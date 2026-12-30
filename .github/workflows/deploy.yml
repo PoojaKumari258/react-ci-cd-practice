@@ -3,11 +3,10 @@ name: React CD
 
 on:
   workflow_run:
-  workflows:
-    - React CI
-  types:
+    workflows:
+      - React CI
+    types:
     - completed  
-  push:
     branches:
       - master
 
@@ -16,7 +15,7 @@ permissions:
 
 jobs:
   deploy:
-    if: ${{ github.events.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
 
     steps:
